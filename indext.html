@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kep Tourism Interactive Website</title>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to bottom, #f0f0f0, #ffffff);
+    scroll-behavior: smooth;
+    background-attachment: fixed;
+}
+
+/* HEADER */
+header {
+    text-align: center;
+    padding: 120px 20px;
+    color: white;
+    background-image:
+        linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+        url("https://dynamic-media-cdn.tripadvisor.com/media/photo-o/0a/e9/8f/07/kep-province-cambodia.jpg?w=1400&h=1400&s=1");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 400px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* NAVIGATION */
+nav {
+    background: green;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav a {
+    color: white;
+    padding: 14px 20px;
+    display: inline-block;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    background: #ddd;
+    color: black;
+}
+
+/* SECTION */
+.section {
+    max-width: 1000px;
+    background: white;
+    margin: 30px auto;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* IMAGE GRID GALLERY */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.05);
+}
+
+/* SLIDER */
+#slider {
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 15px;
+    transition: opacity 1s;
+}
+
+/* BUTTON */
+button {
+    background: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+#fact {
+    display: none;
+    color: orange;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+footer {
+    text-align: center;
+    background: #333;
+    color: white;
+    padding: 15px;
+    margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<header id="home">
+    <h1>Welcome to Kep Beach</h1>
+    <p>Discover Cambodia's Serene Seaside Paradise</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#gallery">Gallery</a>
+<a href="#content">Highlights</a>
+<a href="#about">About</a>
+</nav>
+
+<!-- IMAGE GRID GALLERY -->
+<div class="section" id="gallery">
+<h2>Gallery</h2>
+<div class="gallery-grid">
+<img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/12/59/6c/fb/kep-beach.jpg?w=700&h=400&s=1" alt="Kep Beach coastline">
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTA9-ISLOFwvrmS65ra_3YasvZKCqXfbywoRw&s=10" alt="Kep Beach scenery">
+<img src="https://cambotours.com/userfiles/thumbs/kep-crab-market.jpg" alt="Kep Crab Market">
+<img src="https://www.greeneratravel.com/userfiles/850keppark.jpg" alt="Kep National Park">
+<img src="https://cf.bstatic.com/xdata/images/hotel/max1024x768/162639705.jpg?k=6af5ff3fba718bb5ececbf2d1f6d2dc7f44b391335343e975c24a84f2689365d&o=" alt="Kep hotel">
+<img src="https://www.bookaway.com/blog/wp-content/uploads/2022/12/kep-feature.jpg" alt="Kep tourism feature">
+</div>
+</div>
+
+<!-- AUTO SLIDESHOW -->
+<div class="section" id="content">
+<h2>Kep Highlights Slideshow</h2>
+<img id="slider" src="https://construction-property.com/wp-content/uploads/2020/05/CPM_Dailynews_07-05-2020_Kep-Master-Plan.jpg" alt="Slider Image">
+<button onclick="showFact()">Discover Fun Fact</button>
+<p id="fact">Kep Crab Market is famous for fresh seafood and beautiful seaside views.</p>
+</div>
+
+<!-- ABOUT -->
+<div class="section" id="about">
+<h2>About Kep</h2>
+<p>Kep is a peaceful coastal province in southern Cambodia known for seafood, beautiful beaches, Kep National Park and relaxing sunsets.</p>
+</div>
+
+<footer>
+© 2026 Kep Tourism Website
+</footer>
+
+<script>
+/* AUTO SLIDESHOW */
+const slides = [
+"https://construction-property.com/wp-content/uploads/2020/05/CPM_Dailynews_07-05-2020_Kep-Master-Plan.jpg",
+"https://www.greeneratravel.com/userfiles/850kep.jpg",
+"https://cambotours.com/userfiles/thumbs/kep-crab-market.jpg",
+];
+
+let index = 0;
+function autoSlide() {
+    const slider = document.getElementById("slider");
+    slider.src = slides[index];
+    index++;
+    if(index >= slides.length) { index = 0; }
+}
+setInterval(autoSlide, 3000);
+autoSlide();
+
+/* FUN FACT */
+function showFact() {
+    const fact = document.getElementById("fact");
+    fact.style.display = (fact.style.display==="none")?"block":"none";
+}
+</script>
+
+</body>
+</html>
